@@ -1,0 +1,10 @@
+{
+  "name": "Mindcorpus — пространство сновидений",
+  "short_name": "Mindcorpus",
+  "description": "Личный дневник и исследовательский корпус сновидений",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#111827",
+  "icons": []
+}

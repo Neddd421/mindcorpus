@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Mindcorpus — личный корпус сновидений, образов, эмоций и сюжетов.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mindcorpus — пространство сновидений</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2e;--panel2:#19243a;--line:#293650;--text:#edf2ff;--muted:#9eabc4;--accent:#a78bfa;--accent2:#67e8c2;--danger:#fb7185;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1d2444 0%,var(--bg) 42%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{padding:26px 18px;border-right:1px solid var(--line);background:#0b1222cc;position:sticky;top:0;height:100vh}.brand{font-size:23px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px;margin:4px 0 28px}.nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:12px 13px;border-radius:12px}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}.nav button b{display:inline-block;width:25px;color:var(--accent)}.sidefoot{position:absolute;bottom:22px;color:var(--muted);font-size:11px;max-width:205px}
+main{padding:34px clamp(18px,4vw,56px);max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--accent2);text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:700}h1{font-size:clamp(27px,4vw,38px);line-height:1.15;margin:5px 0 8px}h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#171329;font-weight:750}.btn.ghost{background:transparent}.btn.small{padding:7px 10px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:linear-gradient(145deg,#172139,#111a2d);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}.metric{font-size:32px;font-weight:800;margin:8px 0 0}.metric-label{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:12px}.pill{display:inline-flex;padding:4px 9px;border-radius:99px;background:#282c4a;color:#d9d2ff;font-size:11px;margin:3px 4px 3px 0}.entry{padding:13px 0;border-top:1px solid var(--line)}.entry:first-child{border-top:0}.entry p{margin:5px 0;color:var(--muted);font-size:13px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;border:1px solid var(--line);background:#0d1628;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:100px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:#101a2d;color:var(--muted);padding:7px 10px;border-radius:99px;font-size:12px}.chip.selected{border-color:var(--accent);background:#30284f;color:#fff}.domain{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:13px;background:#111b2d}.domain .code{font-size:11px;color:var(--accent2);min-width:68px}.domain p{margin:3px 0 0;color:var(--muted);font-size:12px}.hidden{display:none!important}.bar{height:7px;border-radius:20px;background:#26334d;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.notice{font-size:12px;color:var(--muted);padding:12px;border-left:2px solid var(--accent);background:#171d33;border-radius:0 10px 10px 0}.toast{position:fixed;bottom:20px;right:20px;background:#25334c;border:1px solid #53617b;padding:12px 16px;border-radius:12px;display:none;z-index:5}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{height:auto;position:relative;padding:15px;border-right:0;border-bottom:1px solid var(--line)}.sub{margin-bottom:12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.sidefoot{display:none}main{padding:23px 15px}.span-8,.span-4,.span-6{grid-column:span 12}}
+@media(max-width:500px){.two{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.top .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand">mind<span>corpus</span></div><div class="sub">Лаборатория сновидческого опыта</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home"><b>⌂</b>Обзор</button>
+    <button data-page="journal"><b>◷</b>Мои сны</button>
+    <button data-page="explore"><b>◈</b>Исследовать</button>
+    <button data-page="analysis"><b>⌕</b>Паттерны</button>
+    <button data-page="generator"><b>✧</b>Генератор</button>
+    <button data-page="about"><b>⚙</b>О проекте</button>
+  </nav>
+  <div class="sidefoot">Ваши записи хранятся локально в этом браузере. Экспортируйте резервную копию.</div>
+</aside>
+<main>
+<section id="page-home">
+ <div class="top"><div><div class="eyebrow">Личное пространство</div><h1>Исследуйте свои сны</h1><div class="muted">Сохраняйте переживания, замечайте связи, открывайте повторяющиеся мотивы.</div></div><button class="btn primary" onclick="newDream()">＋ Записать сон</button></div>
+ <div class="grid">
+  <div class="card span-4"><div class="metric" id="dreamCount">0</div><div class="metric-label">снов в дневнике</div></div>
+  <div class="card span-4"><div class="metric" id="sceneCount">0</div><div class="metric-label">описанных сцен</div></div>
+  <div class="card span-4"><div class="metric" id="motifCount">0</div><div class="metric-label">отмеченных мотивов</div></div>
+  <div class="card span-8"><div class="row"><h2>Последние записи</h2><button class="btn small ghost" onclick="showPage('journal')">Все записи →</button></div><div id="recent"></div></div>
+  <div class="card span-4"><h2>Эмоциональная палитра</h2><div id="emotionSummary" class="muted">Пока нет данных. Добавьте первый сон.</div></div>
+  <div class="card span-12"><h2>Рабочий принцип</h2><div class="notice">Mindcorpus не назначает символам универсальные значения. Один и тот же образ может означать разное для разных людей и даже в разных снах одного человека. Сначала фиксируем переживание, затем исследуем возможные связи.</div></div>
+ </div>
+</section>
+<section id="page-journal" class="hidden">
+ <div class="top"><div><div class="eyebrow">Личный архив</div><h1>Мои сны</h1><div class="muted">Записи сохраняются автоматически после нажатия «Сохранить».</div></div><button class="btn primary" onclick="newDream()">＋ Новый сон</button></div>
+ <div id="dreamList" class="card"></div>
+</section>
+<section id="page-editor" class="hidden">
+ <div class="top"><div><div class="eyebrow">Дневник</div><h1 id="editorTitle">Новая запись</h1><div class="muted">Опишите то, что помните — пробелы в воспоминании допустимы.</div></div><button class="btn ghost" onclick="showPage('journal')">← К дневнику</button></div>
+ <div class="grid"><div class="card span-8">
+  <input type="hidden" id="dreamId">
+  <div class="two"><div class="field"><label>Название сна</label><input id="dreamTitle" placeholder="Например, дом с бесконечными комнатами"></div><div class="field"><label>Дата сна</label><input id="dreamDate" type="date"></div></div>
+  <div class="field"><label>Рассказ о сне</label><textarea id="dreamText" style="min-height:180px" placeholder="Что происходило? Какие образы, события, ощущения запомнились?"></textarea></div>
+  <div class="field"><label>Сцены (разделяйте эпизоды новой строкой)</label><textarea id="dreamScenes" placeholder="Я стоял перед незнакомым домом…&#10;Внутри коридор стал бесконечным…"></textarea></div>
+  <div class="field"><label>Образы и мотивы (через запятую)</label><input id="dreamMotifs" placeholder="дом, лестница, вода, полёт, детство"></div>
+  <div class="field"><label>Эмоции, которые вы испытывали</label><div class="chips" id="emotionChips"></div></div>
+  <div class="two"><div class="field"><label>Осознанность</label><select id="lucidity"><option value="Не помню">Не помню</option><option>Обычный сон</option><option>Частичная осознанность</option><option>Осознанное сновидение</option></select></div><div class="field"><label>Уверенность воспоминания</label><select id="recall"><option>Низкая</option><option selected>Средняя</option><option>Высокая</option></select></div></div>
+  <div class="row"><button class="btn" onclick="showPage('journal')">Отмена</button><button class="btn primary" onclick="saveDream()">Сохранить сон</button></div>
+ </div><div class="card span-4"><h2>Подсказки для наблюдения</h2><div class="stack muted" style="font-size:13px"><div>• Что вы чувствовали телом?</div><div>• Как менялось пространство?</div><div>• Было ли ощущение знакомости или ложного воспоминания?</div><div>• Что происходило со временем?</div><div>• Какие детали остались после пробуждения?</div><div>• Какие эмоции сосуществовали?</div></div><hr style="border-color:var(--line);margin:18px 0"><div class="notice">Не нужно заполнять всё. Неизвестное лучше оставить неизвестным, чем додумывать.</div></div></div>
+</section>
+<section id="page-explore" class="hidden">
+ <div class="top"><div><div class="eyebrow">Онтология</div><h1>Исследовать корпус</h1><div class="muted">16 взаимосвязанных доменов сновидческого опыта.</div></div></div>
+ <div class="field"><input id="domainSearch" placeholder="Поиск по доменам…" oninput="renderDomains()"></div><div id="domains" class="grid"></div>
+</section>
+<section id="page-analysis" class="hidden">
+ <div class="top"><div><div class="eyebrow">Наблюдения</div><h1>Повторяющиеся мотивы</h1><div class="muted">Частоты считаются только по вашим сохранённым записям.</div></div></div>
+ <div class="grid"><div class="card span-8"><h2>Мотивы в дневнике</h2><div id="motifStats"></div></div><div class="card span-4"><h2>Эмоции</h2><div id="emotionStats"></div></div><div class="card span-12"><h2>Методологическая оговорка</h2><div class="notice">Повторение образа само по себе не доказывает его психологического значения. Статистика показывает частоту упоминаний в ваших записях, а не скрытые причины или диагнозы.</div></div></div>
+</section>
+<section id="page-generator" class="hidden">
+ <div class="top"><div><div class="eyebrow">Творческая лаборатория</div><h1>Генератор сновидений</h1><div class="muted">Собирает заготовку сценария из выбранных мотивов и эмоциональной траектории.</div></div></div>
+ <div class="grid"><div class="card span-6">
+  <div class="field"><label>Основное пространство</label><select id="gSpace"><option>старый дом с незнакомыми комнатами</option><option>ночной город без людей</option><option>лес с меняющимися тропами</option><option>вокзал, где нет расписания</option><option>берег моря под необычным небом</option><option>школа или здание из прошлого</option><option>пространство без привычной геометрии</option></select></div>
+  <div class="field"><label>Центральный мотив</label><input id="gMotif" placeholder="например, дверь, которая ведёт в детство"></div>
+  <div class="field"><label>Эмоциональная траектория</label><select id="gEmotion"><option>любопытство → тревога → удивление → облегчение</option><option>ностальгия → нежность → печаль → принятие</option><option>спокойствие → восторг → чувство свободы</option><option>предчувствие → страх → сопротивление → освобождение</option><option>одиночество → узнавание → близость → утрата</option><option>напряжение → абсурд → смех → растерянность</option></select></div>
+  <div class="field"><label>Степень необычности</label><select id="gWeird"><option>Умеренная — почти реалистичный сон</option><option>Высокая — нарушенная физика и логика</option><option>Предельная — сюрреалистический мир</option></select></div>
+  <button class="btn primary" onclick="generateDream()">✧ Создать сценарий</button>
+ </div><div class="card span-6"><h2>Сценарий</h2><div id="generated" class="muted">Выберите параметры и создайте заготовку. Генератор работает локально и не отправляет ваши данные на сервер.</div><button class="btn small" style="margin-top:14px" onclick="copyGenerated()">Копировать текст</button></div></div>
+</section>
+<section id="page-about" class="hidden">
+ <div class="top"><div><div class="eyebrow">Mindcorpus</div><h1>О приложении</h1><div class="muted">Локальный прототип — первый работающий слой будущей системы.</div></div></div>
+ <div class="card stack"><h2>Что уже работает</h2><div>✓ Личный дневник снов и редактирование записей.</div><div>✓ Разделение рассказа на сцены.</div><div>✓ Отметка эмоций, мотивов, осознанности и уверенности воспоминания.</div><div>✓ Каталог 16 доменов.</div><div>✓ Локальная статистика повторяющихся мотивов.</div><div>✓ Локальный генератор сценарных заготовок.</div><div>✓ Экспорт и импорт резервной копии.</div><div>✓ Офлайн-оболочка PWA после первого открытия.</div>
+ <hr style="border-color:var(--line);width:100%"><h2>Данные и приватность</h2><p class="muted">В этой версии записи хранятся в LocalStorage браузера на вашем устройстве. Они не синхронизируются между устройствами и могут быть потеряны при очистке данных браузера. Регулярно делайте экспорт.</p><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" onclick="exportData()">Экспортировать данные</button><label class="btn" for="importFile">Импортировать данные</label><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div>
+ <p class="muted">Это MVP, а не медицинский инструмент и не диагностическая система. Интерпретации не выдаются за научно подтверждённые выводы.</p></div>
+</section>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const domains=[
+["MC-01","Сновидец и идентичность","Самоощущение, личность, возраст, двойники, изменение идентичности."],
+["MC-02","Персонажи и существа","Знакомые и незнакомые люди, животные, фантастические существа, умершие, двойники."],
+["MC-03","Объекты и артефакты","Повседневные предметы, инструменты, ключи, двери, транспорт, необычные артефакты."],
+["MC-04","Пространство и архитектура","Дома, комнаты, лабиринты, лестницы, города, невозможная геометрия, границы."],
+["MC-05","Природа и среда","Леса, вода, море, горы, погода, стихии, растения, ландшафты."],
+["MC-06","Эмоции и аффект","Страх, радость, тоска, стыд, нежность, амбивалентность, эмоциональные переходы."],
+["MC-07","Сенсорный опыт","Зрение, слух, прикосновение, запах, вкус, температура, боль, телесная интенсивность."],
+["MC-08","Движение и физика тела","Полёт, падение, бег, паралич, плавание, трансформация, изменение гравитации."],
+["MC-09","Время и темпоральность","Замедление, ускорение, петли, пропуски времени, одновременность, длительность."],
+["MC-10","Память и ассоциации","Детство, автобиографическая память, ложные воспоминания, узнавание, дежавю."],
+["MC-11","Сюжет и события","Погоня, поиск, возвращение, испытание, потеря, встреча, конфликт, развязка."],
+["MC-12","Социальные взаимодействия","Близость, конфликт, общение, отвержение, принадлежность, иерархия, сотрудничество."],
+["MC-13","Состояния сознания","Осознанность, наблюдение, контроль, метапознание, ложное пробуждение."],
+["MC-14","Кошмары и аномалии","Угроза, преследование, искажённые лица, невозможные события, тревожные феномены."],
+["MC-15","Переходы и трансформации","Смена сцен, превращения, исчезновения, телепортация, растворение границ."],
+["MC-16","Значение и интерпретация","Личные ассоциации, культурные контексты, гипотезы, альтернативные трактовки."]
+];
+const emotions=["Страх","Тревога","Паника","Радость","Восторг","Спокойствие","Облегчение","Грусть","Тоска","Ностальгия","Нежность","Любовь","Стыд","Вина","Гнев","Любопытство","Удивление","Одиночество","Свобода","Растерянность","Отвращение","Благоговение","Безразличие","Смешанные чувства"];
+let dreams=JSON.parse(localStorage.getItem("mc_dreams")||"[]"), selectedEmotions=[];
+let generatedText="";
+function persist(){localStorage.setItem("mc_dreams",JSON.stringify(dreams));renderAll()}
+function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2200)}
+function showPage(p){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById("page-"+p).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));if(p==="analysis")renderAnalysis();if(p==="explore")renderDomains();if(p==="journal")renderJournal();window.scrollTo(0,0)}
+document.getElementById("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(b)showPage(b.dataset.page)});
+function newDream(){selectedEmotions=[];document.getElementById("dreamId").value="";document.getElementById("dreamTitle").value="";document.getElementById("dreamDate").value=new Date().toISOString().slice(0,10);document.getElementById("dreamText").value="";document.getElementById("dreamScenes").value="";document.getElementById("dreamMotifs").value="";document.getElementById("lucidity").value="Не помню";document.getElementById("recall").value="Средняя";document.getElementById("editorTitle").textContent="Новая запись";renderEmotionChips();showPage("editor")}
+function renderEmotionChips(){document.getElementById("emotionChips").innerHTML=emotions.map(e=>`<button class="chip ${selectedEmotions.includes(e)?"selected":""}" onclick="toggleEmotion('${e}')">${e}</button>`).join("")}
+function toggleEmotion(e){selectedEmotions=selectedEmotions.includes(e)?selectedEmotions.filter(x=>x!==e):[...selectedEmotions,e];renderEmotionChips()}
+function saveDream(){let id=document.getElementById("dreamId").value||("dream-"+Date.now());let d={id,title:document.getElementById("dreamTitle").value.trim()||"Сон без названия",date:document.getElementById("dreamDate").value||new Date().toISOString().slice(0,10),text:document.getElementById("dreamText").value,scenes:document.getElementById("dreamScenes").value.split("\n").map(x=>x.trim()).filter(Boolean),motifs:document.getElementById("dreamMotifs").value.split(",").map(x=>x.trim()).filter(Boolean),emotions:selectedEmotions,lucidity:document.getElementById("lucidity").value,recall:document.getElementById("recall").value,updatedAt:new Date().toISOString()};let i=dreams.findIndex(x=>x.id===id);if(i>=0)dreams[i]=d;else dreams.unshift(d);persist();showPage("journal");toast("Сон сохранён")}
+function editDream(id){let d=dreams.find(x=>x.id===id);if(!d)return;selectedEmotions=d.emotions||[];document.getElementById("dreamId").value=d.id;document.getElementById("dreamTitle").value=d.title;document.getElementById("dreamDate").value=d.date;document.getElementById("dreamText").value=d.text;document.getElementById("dreamScenes").value=(d.scenes||[]).join("\n");document.getElementById("dreamMotifs").value=(d.motifs||[]).join(", ");document.getElementById("lucidity").value=d.lucidity;document.getElementById("recall").value=d.recall;document.getElementById("editorTitle").textContent="Редактировать сон";renderEmotionChips();showPage("editor")}
+function deleteDream(id){if(confirm("Удалить эту запись?")){dreams=dreams.filter(d=>d.id!==id);persist();toast("Запись удалена")}}
+function renderJournal(){let el=document.getElementById("dreamList");if(!dreams.length){el.innerHTML='<div class="empty">Пока нет записей. Нажмите «Новый сон», чтобы создать первую.</div>';return}el.innerHTML=dreams.map(d=>`<div class="entry"><div class="row"><div><h3>${esc(d.title)}</h3><div class="muted" style="font-size:12px">${esc(d.date)} · ${d.scenes.length} сцен · ${esc(d.recall)} воспоминание</div></div><div><button class="btn small" onclick="editDream('${d.id}')">Изменить</button> <button class="btn small ghost" onclick="deleteDream('${d.id}')">Удалить</button></div></div><p>${esc((d.text||"").slice(0,240))}${(d.text||"").length>240?"…":""}</p><div>${(d.motifs||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join("")}${(d.emotions||[]).map(m=>`<span class="pill">${esc(m)}</span>`).join("")}</div></div>`).join("")}
+function renderDomains(){let q=(document.getElementById("domainSearch")?.value||"").toLowerCase();document.getElementById("domains").innerHTML=domains.filter(d=>d.join(" ").toLowerCase().includes(q)).map(d=>`<div class="domain span-6"><div class="code">${d[0]}</div><div><h3>${d[1]}</h3><p>${d[2]}</p></div></div>`).join("")||'<div class="empty span-12">Ничего не найдено.</div>'}
+function renderAnalysis(){let mc={},ec={};dreams.forEach(d=>{(d.motifs||[]).forEach(m=>mc[m]=(mc[m]||0)+1);(d.emotions||[]).forEach(e=>ec[e]=(ec[e]||0)+1)});let m=Object.entries(mc).sort((a,b)=>b[1]-a[1]),e=Object.entries(ec).sort((a,b)=>b[1]-a[1]);document.getElementById("motifStats").innerHTML=m.length?m.map(([k,v])=>`<div style="margin:12px 0"><div class="row"><span>${esc(k)}</span><b>${v}</b></div><div class="bar"><i style="width:${v/Math.max(...m.map(x=>x[1]))*100}%"></i></div></div>`).join(""):'<div class="empty">Добавьте мотивы в записи снов.</div>';document.getElementById("emotionStats").innerHTML=e.length?e.map(([k,v])=>`<div class="row entry"><span>${esc(k)}</span><b>${v}</b></div>`).join(""):'<div class="empty">Отмечайте эмоции в дневнике.</div>'}
+function renderAll(){document.getElementById("dreamCount").textContent=dreams.length;document.getElementById("sceneCount").textContent=dreams.reduce((a,d)=>a+(d.scenes||[]).length,0);let all=dreams.flatMap(d=>d.motifs||[]);document.getElementById("motifCount").textContent=new Set(all.map(x=>x.toLowerCase())).size;let r=document.getElementById("recent");r.innerHTML=dreams.length?dreams.slice(0,4).map(d=>`<div class="entry"><div class="row"><b>${esc(d.title)}</b><span class="muted" style="font-size:12px">${esc(d.date)}</span></div><p>${esc((d.text||"").slice(0,120))}</p></div>`).join(""):'<div class="empty">Ваш дневник пока пуст. Первый сон можно записать прямо сейчас.</div>';let es={};dreams.forEach(d=>(d.emotions||[]).forEach(e=>es[e]=(es[e]||0)+1));let sorted=Object.entries(es).sort((a,b)=>b[1]-a[1]).slice(0,6);document.getElementById("emotionSummary").innerHTML=sorted.length?sorted.map(([e,n])=>`<div class="row" style="margin:9px 0"><span>${esc(e)}</span><span class="muted">${n}</span></div>`).join(""):"Пока нет данных. Добавьте первый сон."}
+function generateDream(){let s=document.getElementById("gSpace").value,m=document.getElementById("gMotif").value.trim()||"странный ключ",e=document.getElementById("gEmotion").value,w=document.getElementById("gWeird").value;generatedText=`СЦЕНАРИЙ СНОВИДЕНИЯ\n\nПространство: ${s}.\nЦентральный мотив: ${m}.\nЭмоциональная траектория: ${e}.\nУровень необычности: ${w}.\n\nСЦЕНА 1 — ВХОД\nСновидец оказывается в пространстве, которое кажется знакомым, хотя невозможно вспомнить, когда он здесь был. Внимание постепенно притягивает образ: ${m}. Важны не объяснения, а конкретные детали — освещение, расстояния, звук шагов, температура воздуха и ощущение собственного тела.\n\nСЦЕНА 2 — СДВИГ\nОдна деталь пространства ведёт себя не так, как ожидалось. Геометрия или последовательность событий незаметно меняется. При этом эмоциональный переход происходит не обязательно одновременно с внешним событием: ${e}.\n\nСЦЕНА 3 — СТОЛКНОВЕНИЕ\nЦентральный мотив возвращается в изменённом виде. Сновидец должен сделать выбор, приблизиться, отступить или наблюдать. Причина происходящего остаётся частично неясной. ${w}.\n\nСЦЕНА 4 — ПЕРЕТЕКАНИЕ\nГраница сцены растворяется: знакомая деталь становится частью другого места. Финал не обязан разрешать загадку. Последним остаётся сенсорный или эмоциональный след.\n\nЗАМЕТКИ ДЛЯ ДОРАБОТКИ\n— Добавить конкретную личную ассоциацию к мотиву.\n— Уточнить телесные ощущения и сенсорные детали.\n— Проверить, как меняется эмоция между сценами.\n— Не навязывать символу универсальное значение.\n\nЭто генеративная заготовка, а не реконструкция реального сна.`;document.getElementById("generated").innerHTML=`<div style="white-space:pre-wrap;line-height:1.65">${esc(generatedText)}</div>`}
+function copyGenerated(){if(!generatedText){toast("Сначала создайте сценарий");return}navigator.clipboard?.writeText(generatedText).then(()=>toast("Скопировано")).catch(()=>toast("Копирование недоступно в этом браузере"))}
+function exportData(){let blob=new Blob([JSON.stringify({app:"Mindcorpus",version:1,exportedAt:new Date().toISOString(),dreams},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mindcorpus-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.dreams))throw Error();if(confirm(`Импортировать ${x.dreams.length} записей? Существующие записи будут заменены.`)){dreams=x.dreams;persist();toast("Импорт завершён")}}catch(e){toast("Не удалось прочитать файл")}};r.readAsText(f)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+renderAll();renderJournal();renderDomains();renderEmotionChips();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
